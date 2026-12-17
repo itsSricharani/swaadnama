@@ -1,5 +1,5 @@
 import json
-
+import re
 import boto3
 
 from norms import LIMITS
@@ -8,20 +8,42 @@ client = boto3.client("bedrock-runtime")
 MODEL = "apac.amazon.nova-micro-v1:0"
 
 PROMPT = f"""Convert a home cook's spoken recipe (Hindi, Bengali, Marathi, Telugu, Hinglish or English) into JSON.
-Reply with ONLY JSON, in English:
-{{"dish": str, "servings": int, "ingredients": [{{"name": str, "category": "salt|sugar|fat|spice|grain|other",
+Reply with ONLY JSON. Write dish, ingredient names, reasons and steps in ENGLISH; only "original" keeps the cook's words.
+{{"dish": str, "servings": int, "servings_said": bool,"ingredients": [{{"name": str, "category": "salt|sugar|fat|spice|grain|vegetable|other",
 "original": str, "vague": bool, "best_guess": number, "min": number, "max": number,
 "unit": "g|ml|piece", "confidence": "high|medium|low", "reason": str}}], "steps": [str]}}
-"original" is the cook's exact quantity words. Do not invent ingredients. Assume 4 servings if unsaid.
+"original" is the cook's exact quantity words. Set "vague" to true for any quantity that is not an exact measure.
+Never invent ingredients or steps. Spoons, bowls and pans are measures or tools, not ingredients.
+Glossary: badaam=almonds, kaju=cashews, kishmish=raisins, kaddukas=grate, bhoonna=saute,
+"ek chamach aur ghee"=one more spoon of ghee. 1 katori=150 ml, 1 glass=250 ml, 1 chamach=15 ml,
+1 mutthi=30 g.
+List each ingredient once, adding up repeated amounts.
+If servings are unsaid, estimate them from the main ingredient (about 150 to 200 g of vegetable,
+or 60 to 80 g of dry grain, per serving).
 Typical g or ml per serving: {json.dumps(LIMITS)}"""
 
 
 def reply(status, body):
     return {"statusCode": status, "body": json.dumps(body, ensure_ascii=False)}
 
+SAID = re.compile(r"(\d+)\s*(log|logon|people|persons|servings)", re.I)
+def estimate_servings(recipe, text):
+    said = SAID.search(text)
+    if said:
+        return int(said[1])
+    main = [
+        i for i in recipe["ingredients"]
+        if i.get("unit") == "g" and i.get("category") in ("grain", "vegetable", "other")
+    ]
+    if not main:
+        return int(recipe["servings"])
+    top = max(main, key=lambda i: float(i["best_guess"]))
+    per_serving = 70 if top["category"] == "grain" else 175
+    return round(float(top["best_guess"]) / per_serving)
 
-def clean(recipe):
-    servings = max(1, min(int(recipe["servings"]), 50))
+
+def clean(recipe,text):
+    servings = max(1, min(estimate_servings(recipe,text), 50))
     recipe["servings"] = servings
     for item in recipe["ingredients"]:
         low, best, high = sorted(float(item[k]) for k in ("min", "best_guess", "max"))
@@ -52,6 +74,6 @@ def handler(event, context):
     output = result["output"]["message"]["content"][0]["text"]
     try:
         recipe = json.loads(output[output.index("{"): output.rindex("}") + 1])
-        return reply(200, clean(recipe))
+        return reply(200, clean(recipe,text))
     except (ValueError, KeyError, TypeError):
         return reply(502, {"error": "Could not read the recipe, please retry"})
