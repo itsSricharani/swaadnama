@@ -1,11 +1,11 @@
 import json
 import re
 import boto3
-
 from norms import LIMITS
+from measures import convert
 
 client = boto3.client("bedrock-runtime")
-MODEL = "apac.amazon.nova-micro-v1:0"
+MODEL = "apac.amazon.nova-lite-v1:0"
 
 PROMPT = f"""Convert a home cook's spoken recipe (Hindi, Bengali, Marathi, Telugu, Hinglish or English) into JSON.
 Reply with ONLY JSON. Write dish, ingredient names, reasons and steps in ENGLISH; only "original" keeps the cook's words.
@@ -15,8 +15,9 @@ Reply with ONLY JSON. Write dish, ingredient names, reasons and steps in ENGLISH
 "original" is the cook's exact quantity words. Set "vague" to true for any quantity that is not an exact measure.
 Never invent ingredients or steps. Spoons, bowls and pans are measures or tools, not ingredients.
 Glossary: badaam=almonds, kaju=cashews, kishmish=raisins, kaddukas=grate, bhoonna=saute,
-"ek chamach aur ghee"=one more spoon of ghee. 1 katori=150 ml, 1 glass=250 ml, 1 chamach=15 ml,
+"ek chamach aur ghee"=one more spoon of ghee. 1 cup = 170 ml,1 katori=150 ml, 1 glass=250 ml, 1 chamach=5 ml,
 1 mutthi=30 g.
+chai patti=black tea leaves (category spice), koot=crush (not grate), sardiyan=winter.
 List each ingredient once, adding up repeated amounts.
 If servings are unsaid, estimate them from the main ingredient (about 150 to 200 g of vegetable,
 or 60 to 80 g of dry grain, per serving).
@@ -35,6 +36,13 @@ def estimate_servings(recipe, text):
         i for i in recipe["ingredients"]
         if i.get("unit") == "g" and i.get("category") in ("grain", "vegetable", "other")
     ]
+    liquid = sum(
+        float(i["best_guess"]) for i in recipe["ingredients"]
+        if i.get("unit") == "ml" and re.search("water|milk", i.get("name", ""), re.I)
+    )
+    if liquid and all(float(i["best_guess"]) < 100 for i in main):
+        return max(1, round(liquid / 150))
+    
     if not main:
         return int(recipe["servings"])
     top = max(main, key=lambda i: float(i["best_guess"]))
@@ -46,6 +54,8 @@ def clean(recipe,text):
     servings = max(1, min(estimate_servings(recipe,text), 50))
     recipe["servings"] = servings
     for item in recipe["ingredients"]:
+        if convert(item):
+            continue
         low, best, high = sorted(float(item[k]) for k in ("min", "best_guess", "max"))
         limit = LIMITS.get(item.get("category"))
         if item.get("vague") and limit and item.get("unit") in ("g", "ml"):
