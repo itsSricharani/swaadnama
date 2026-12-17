@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swaadnama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Swaadnama</h1>
+  <p>Dadi's words, in real measurements.</p>
+  <textarea id="text" rows="6" placeholder="Paste what Dadi said..."></textarea>
+  <button id="go">Make recipe</button>
+  <p id="status"></p>
+  <section id="card" hidden>
+    <h2 id="dish"></h2>
+    <label>Servings: <b id="count"></b> <input id="servings" type="range" min="1" max="20"></label>
+    <ul id="ingredients"></ul>
+    <ol id="steps"></ol>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>
