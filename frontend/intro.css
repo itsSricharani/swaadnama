@@ -1,0 +1,18 @@
+#intro { position: fixed; inset: 0; z-index: 20; background: #f5ebdc; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 2vh 0; overflow: hidden; }
+#intro svg { width: 100%; height: 48px; flex: none; fill: #2b1a10; }
+#intro path { fill: none; stroke: #2b1a10; stroke-width: 1.8; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s var(--d) forwards; }
+#intro circle { opacity: 0; animation: show .4s var(--d) forwards; }
+#intro img { width: min(70vw, 34rem); animation: show 1.5s 1s both; }
+#intro.zoom { opacity: 0; transition: opacity 1s .2s; }
+#intro.zoom img { scale: 9; transition: scale 1.2s ease-in; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+
+#hero { position: relative; width: 100vw; height: 100svh; margin: 0 0 2rem calc(50% - 50vw); overflow: hidden; }
+#hero .scene { position: absolute; inset: 0; animation: drift 16s ease-in-out infinite alternate; }
+#hero .scene img { width: 100%; height: 100%; object-fit: cover; }
+#hero .sun { position: absolute; inset: 0; mix-blend-mode: soft-light; background: repeating-linear-gradient(115deg, transparent 0 6%, #ffe3a0 9%, transparent 13% 19%); mask-image: radial-gradient(ellipse 55% 65% at 68% 40%, #000, transparent); animation: sway 7s ease-in-out infinite alternate; }
+#enter { position: absolute; bottom: 4vh; left: 50%; translate: -50%; }
+.brand { display: block; width: 14rem; margin: auto; }
+@keyframes drift { to { transform: scale(1.06); } }
+@keyframes sway { from { opacity: .45; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }

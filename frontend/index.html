@@ -6,9 +6,15 @@
   <title>Swaadnama</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="orb.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="intro.css">
 </head>
 <body>
-  <h1>Swaadnama</h1>
+  <section id="hero">
+    <div class="scene"><img src="images/bg.jpeg" alt=""><div class="sun"></div></div>
+    <button id="enter">Enter the kitchen ↓</button>
+  </section>
+  <img id="app" class="brand" src="images/logo.png" alt="Swaadnama">
   <p>Family recipes, in real measurements.</p>
   <input id="speaker" placeholder="Enter name of speaker">
   <textarea id="text" rows="6" placeholder="Paste or Speak the recipe..."></textarea>
@@ -31,5 +37,6 @@
   </section>
   <script src="app.js"></script>
   <script src="voice.js"></script>
+  <script src="intro.js"></script>
 </body>
 </html>
