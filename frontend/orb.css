@@ -1,0 +1,7 @@
+#orb { position: fixed; inset: 0; width: 100%; margin: 0; border-radius: 0; background: rgba(33, 21, 12, .94); color: #fbf3e4; display: grid; place-content: center; justify-items: center; gap: 2rem; }
+#orb[hidden] { display: none; }
+.ball { width: 13rem; height: 13rem; border-radius: 50%; position: relative; overflow: hidden; transform: scale(calc(1 + var(--level, 0) * .35)); transition: transform .1s; box-shadow: 0 0 80px #c9772f, inset 0 0 30px #000; }
+.ball::before { content: ""; position: absolute; inset: -30%; background: conic-gradient(#f2c14e, #b5562f, #5c6b3a, #8a5a35, #f2c14e); filter: blur(22px); animation: swirl 6s linear infinite; }
+.ball::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 25%, rgba(255,255,255,.75), transparent 35%, rgba(30,15,5,.6)); }
+@keyframes swirl { to { transform: rotate(1turn); } }
+#subtitle { max-width: 80vw; min-height: 3rem; font-size: 1.2rem; }

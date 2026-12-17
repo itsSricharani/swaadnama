@@ -31,7 +31,7 @@ function render() {
 $("go").onclick = async () => {
   $("go").disabled = true;
   $("card").hidden = true;
-  $("status").textContent = "Measuring Dadi's andaaz...";
+  $("status").textContent = "Measuring the andaaz...";
   try {
     const res = await fetch(`${API}/recipe`, {
       method: "POST",

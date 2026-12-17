@@ -8,9 +8,17 @@ UNITS = {"kilo": (1000, "g"), "kg": (1000, "g"), "litre": (1000, "ml"), "liter":
          "mutthi": (30, "g"), "chutki": (0.5, "g"), "inch": (12, "g")}
 EXACT = {"kilo", "kg", "litre", "liter"}
 
+HINDI = {"आधा": "aadha", "एक": "ek", "डेढ़": "dedh", "दो": "do", "ढाई": "dhai",
+         "तीन": "teen", "चार": "chaar", "पांच": "paanch", "पाँच": "paanch",
+         "किलो": "kilo", "लीटर": "litre", "कप": "cup", "गिलास": "glass",
+         "कटोरी": "katori", "चम्मच": "chamach", "मुट्ठी": "mutthi",
+         "चुटकी": "chutki", "इंच": "inch", "बड़ा": "bada", "बड़े": "bade"}
+
 
 def convert(item):
     phrase = str(item.get("original", "")).lower()
+    for hindi, latin in HINDI.items():
+        phrase = phrase.replace(hindi, latin)
     unit = next((u for u in UNITS if re.search(rf"\b{u}\b", phrase)), None)
     if not unit and item.get("unit") != "piece":
         return False

@@ -1,6 +1,11 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 
+Parameters:
+  GroqKey:
+    Type: String
+    NoEcho: true
+
 Globals:
   Function:
     Runtime: python3.14
@@ -26,7 +31,7 @@ Resources:
       LifecycleConfiguration:
         Rules:
           - Status: Enabled
-            ExpirationInDays: 7
+            ExpirationInDays: 1
 
   UploadUrlFunction:
     Type: AWS::Serverless::Function
@@ -64,6 +69,26 @@ Resources:
           Type: HttpApi
           Properties:
             Path: /recipe
+            Method: POST
+
+  TranscribeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: transcribe.handler
+      Timeout: 29
+      Environment:
+        Variables:
+          BUCKET: !Ref AudioBucket
+          GROQ_API_KEY: !Ref GroqKey
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref AudioBucket
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            Path: /transcribe
             Method: POST
 
 Outputs:
