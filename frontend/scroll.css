@@ -7,9 +7,10 @@ body:has(#hero) { max-width: none; margin: 0; padding: 0; overflow: visible; }
 #hero .scene img { position: absolute; inset: 0; }
 #hero .scene .soft { filter: blur(14px) brightness(.8); transform: scale(1.06); opacity: calc(.3 + var(--p, 0) * .7); }
 html { scroll-behavior: smooth; }
-#cook, .cue { padding: .7rem 1.6rem; border-radius: 2rem; background: #f6e3a1; color: #5a2a14; text-decoration: none; font-weight: 600; z-index: 5; }
-#cook { position: absolute; top: 5vh; left: 50%; translate: -50%; }
-.cue { position: fixed; bottom: 4vh; left: 50%; translate: -50%; }
+#cook { position: fixed; top: 5vh; left: 50%; translate: -50%; padding: .7rem 1.6rem; border-radius: 2rem; background: #f6e3a1; color: #5a2a14; text-decoration: none; font-weight: 600; z-index: 5; transition: background .4s, color .4s; }
+#cook.dark { background: #8c3b1f; color: #fbf3e4; }
+.cue { position: fixed; top: 8vh; right: 4vw; z-index: 5; color: #f6e3a1; text-decoration: none; font-weight: 600; text-shadow: 0 2px 10px #0008; transition: color .4s; }
+.cue.dark { color: #8c3b1f; text-shadow: none; }
 #title { position: absolute; left: 0; right: 0; bottom: 2vh; margin: 0; text-align: center; font: 400 17vw/1 Ananda, serif; color: #f6e3a1; white-space: nowrap;  }
 #title span { display: inline-block; will-change: transform; }
 

@@ -18,4 +18,3 @@ const reveal = () => {
 };
 setTimeout(reveal, 3600);
 intro.onclick = reveal;
-document.getElementById("enter").onclick = () => (location.href = "app.html");

@@ -1,3 +1,8 @@
+
+history.scrollRestoration = "manual";
+scrollTo(0, 0);
+
+
 const root = document.documentElement;
 const title = document.getElementById("title");
 const cue = document.getElementById("cue");
@@ -7,6 +12,7 @@ const start = [0.35, 0.1, 0.5, 0.4, 0.15, 0.55, 0.12, 0.45, 0.3];
 const spin = [-14, 10, -8, 16, -12, 9, -18, 12, -6];
 const clamp = (v) => Math.min(1, Math.max(0, v));
 let target = scrollY, now = scrollY, past = false;
+
 
 addEventListener("scroll", () => (target = scrollY), { passive: true });
 
@@ -25,6 +31,8 @@ function frame() {
   });
   const done = now > H * 0.95;
   if (done !== past) {
+    cue.classList.toggle("dark", done);
+    document.getElementById("cook").classList.toggle("dark", done);
     past = done;
     cue.textContent = done ? "Get cooking →" : "Scroll ↓";
     cue.href = done ? "app.html" : "#next";
