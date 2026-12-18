@@ -10,32 +10,72 @@
   <link rel="stylesheet" href="intro.css">
   <link rel="stylesheet" href="scroll.css">
   <link rel="stylesheet" href="notes.css">
+  <link rel="stylesheet" href="book.css">
 </head>
 <body>
   <a class="cue" id="cue" href="#next">Scroll ↓</a>
+  <a id="cook" href="app.html">Get cooking</a>
   <div id="track">
     <section id="hero">
       <div class="scene"><img src="images/bg.jpeg" alt=""><img class="soft" src="images/bg.jpeg" alt=""><div class="sun"></div></div>
-      <a id="cook" href="app.html">Get cooking</a>
       <h1 id="title" aria-label="Swaadnama"></h1>
-      
     </section>
   </div>
   <section id="next">
-    <div id="board">
-      <div class="note" style="left:6%;top:8%;--r:-5deg">thoda sa namak</div>
-      <div class="note" style="left:52%;top:4%;--r:4deg">ek mutthi kaju</div>
-      <div class="note" style="left:14%;top:48%;--r:3deg">andaaz se cheeni</div>
-      <div class="note" style="left:56%;top:50%;--r:-3deg">jitna chahiye ghee</div>
-      <div class="note" style="left:32%;top:26%;--r:2deg">chutki bhar haldi</div>
-      <div class="note" style="left:72%;top:28%;--r:-6deg">do katori doodh</div>
-      <div class="note" style="left:0%;top:38%;--r:5deg">dheemi aanch par</div>
-      <div class="note" style="left:38%;top:56%;--r:-4deg">jab tak khushboo aaye</div>
+    <div id="stage">
+      <div id="board">
+        <div class="note" style="left:6%;top:8%;--r:-5deg">thoda sa namak</div>
+        <div class="note" style="left:52%;top:4%;--r:4deg">ek mutthi kaju</div>
+        <div class="note" style="left:14%;top:48%;--r:3deg">andaaz se cheeni</div>
+        <div class="note" style="left:56%;top:50%;--r:-3deg">jitna chahiye ghee</div>
+        <div class="note" style="left:32%;top:26%;--r:2deg">chutki bhar haldi</div>
+        <div class="note" style="left:72%;top:28%;--r:-6deg">do katori doodh</div>
+        <div class="note" style="left:0%;top:38%;--r:5deg">dheemi aanch par</div>
+        <div class="note" style="left:38%;top:56%;--r:-4deg">jab tak khushboo aaye</div>
+      </div>
+      <p class="hint">Drag the notes around</p>
+      <div id="book">
+        <div class="leaf">
+          <div class="face">
+            <ol>
+              <li>Grate the carrots and cook them in ghee until the aroma spreads.</li>
+              <li>Add the milk and cook on medium heat until it dries up.</li>
+              <li>Stir in the sugar, then the crushed elaichi and nuts.</li>
+              <li>Finish with a spoon of ghee and serve hot.</li>
+            </ol>
+          </div>
+          <div class="face back"></div>
+        </div>
+        <div class="cover">
+          <div class="face front"><span>swaadnama</span></div>
+          <div class="face back">
+            <h3>Gajar ka Halwa</h3>
+            <small>Serves about 11</small>
+            <ul>
+              <li>2 kg gajar</li>
+              <li>1 L doodh</li>
+              <li>"thoda sa ghee" → <b>~30 g</b> (20–40 g)</li>
+              <li>"mutthi bhar kaju" → <b>~30 g</b></li>
+              <li>"andaaz se cheeni" → <b>~180 g</b> (150–225 g)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-    <p class="hint">Drag the notes around</p>
   </section>
+  <footer id="foot">
+    <div id="foot-top"></div>
+    <div class="cols">
+      <div><h3>Swaadnama</h3><p>Turns a family recipe, spoken in any Indian language, into measurements you can follow and scale.</p></div>
+      <div><h3>Built with</h3><p>AWS Lambda, API Gateway, S3, Bedrock (Nova Lite) and Amplify. Speech to text: Whisper via Groq.</p></div>
+      <div><h3>Project</h3><p>Made for the AWS × WeMakeDevs Winter Hacks.<br><a href="https://github.com/itssricharani/swaadnama">Source on GitHub</a></p></div>
+      <div><h3>Credits</h3><p>Fonts: Ananda Neptouch, Tiro Devanagari Hindi, Mukta, Kalam.</p></div>
+    </div>
+    <div id="foot-bot"></div>
+  </footer>
   <script src="intro.js"></script>
   <script src="scroll.js"></script>
   <script src="notes.js"></script>
+  <script src="book.js"></script>
 </body>
 </html>

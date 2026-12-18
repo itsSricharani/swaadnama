@@ -18,3 +18,5 @@ const reveal = () => {
 };
 setTimeout(reveal, 3600);
 intro.onclick = reveal;
+document.getElementById("foot-top").innerHTML = band;
+document.getElementById("foot-bot").innerHTML = band;
