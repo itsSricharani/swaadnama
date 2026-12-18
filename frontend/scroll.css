@@ -1,0 +1,19 @@
+@font-face { font-family: Ananda; src: url("fonts/ananda.ttf") format("truetype"); font-display: swap; }
+
+body:has(#hero) { max-width: none; margin: 0; padding: 0; overflow: visible; }
+#track { height: 300vh; }
+#hero { position: sticky; top: 0; width: 100%; height: 100svh; margin: 0; }
+#hero .scene { animation: none; }
+#hero .scene img { position: absolute; inset: 0; }
+#hero .scene .soft { filter: blur(14px) brightness(.8); transform: scale(1.06); opacity: calc(.3 + var(--p, 0) * .7); }
+html { scroll-behavior: smooth; }
+#cook, .cue { padding: .7rem 1.6rem; border-radius: 2rem; background: #f6e3a1; color: #5a2a14; text-decoration: none; font-weight: 600; z-index: 5; }
+#cook { position: absolute; top: 5vh; left: 50%; translate: -50%; }
+.cue { position: fixed; bottom: 4vh; left: 50%; translate: -50%; }
+#title { position: absolute; left: 0; right: 0; bottom: 2vh; margin: 0; text-align: center; font: 400 17vw/1 Ananda, serif; color: #f6e3a1; white-space: nowrap;  }
+#title span { display: inline-block; will-change: transform; }
+
+#next { position: relative; z-index: 2; margin-top: -100vh; min-height: 100svh; background: #fbf3e4;border-radius: 50% 50% 0 0 / calc(var(--c, 1) * 9vh) calc(var(--c, 1) * 9vh) 0 0; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 0 1.5rem; text-align: center; }
+#next h2 { font-size: clamp(1.8rem, 5vw, 3rem); max-width: 18ch; margin: 0; }
+#next p { max-width: 32rem; margin: 0; }
+#next #enter { position: static; translate: none; }

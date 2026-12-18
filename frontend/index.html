@@ -8,12 +8,23 @@
   <link rel="stylesheet" href="orb.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="scroll.css">
 </head>
 <body>
-  <section id="hero">
-    <div class="scene"><img src="images/bg.jpeg" alt=""><div class="sun"></div></div>
-    <button id="enter">Enter the kitchen ↓</button>
+  <div id="track">
+    <section id="hero">
+      <div class="scene"><img src="images/bg.jpeg" alt=""><img class="soft" src="images/bg.jpeg" alt=""><div class="sun"></div></div>
+      <a id="cook" href="app.html">Get cooking</a>
+      <h1 id="title" aria-label="Swaadnama"></h1>
+      <a class="cue" id="cue" href="#next">Scroll ↓</a>
+    </section>
+  </div>
+  <section id="next">
+    <h2>Turn "thoda sa" into grams</h2>
+    <p>Record a family recipe in any Indian language. Swaadnama writes it down with real measurements you can scale.</p>
+    <button id="enter">Open the kitchen</button>
   </section>
   <script src="intro.js"></script>
+  <script src="scroll.js"></script>
 </body>
 </html>
