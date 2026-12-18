@@ -18,5 +18,4 @@ const reveal = () => {
 };
 setTimeout(reveal, 3600);
 intro.onclick = reveal;
-document.getElementById("enter").onclick = () =>
-  document.getElementById("app").scrollIntoView({ behavior: "smooth" });
+document.getElementById("enter").onclick = () => (location.href = "app.html");

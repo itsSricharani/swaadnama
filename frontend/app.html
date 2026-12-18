@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swaadnama</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="orb.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+  <img id="app" class="brand" src="images/logo.png" alt="Swaadnama">
+  <p>Family recipes, in real measurements.</p>
+  <input id="speaker" placeholder="Enter name of speaker">
+  <textarea id="text" rows="6" placeholder="Paste or Speak the recipe..."></textarea>
+  <button id="go">Make recipe</button>
+  <select id="lang">
+    <option value="hi-IN">Hindi / Hinglish</option>
+    <option value="bn-IN">Bengali</option>
+    <option value="mr-IN">Marathi</option>
+    <option value="te-IN">Telugu</option>
+  </select>
+  <button id="mic">Speak</button>
+  <button id="orb" hidden><span class="ball"></span><span id="subtitle"></span><span>Tap to stop</span></button>
+  <p id="status"></p>
+  <div id="voice" hidden><h3 id="hear"></h3><audio id="player" controls></audio><small id="saved"></small></div>
+  <section id="card" hidden>
+    <h2 id="dish"></h2>
+    <label>Servings: <b id="count"></b> <input id="servings" type="range" min="1" max="20"></label>
+    <ul id="ingredients"></ul>
+    <ol id="steps"></ol>
+  </section>
+  <script src="app.js"></script>
+  <script src="voice.js"></script>
+</body>
+</html>

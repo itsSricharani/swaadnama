@@ -16,3 +16,6 @@
 .brand { display: block; width: 14rem; margin: auto; }
 @keyframes drift { to { transform: scale(1.06); } }
 @keyframes sway { from { opacity: .45; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+
+body:has(#hero) { margin: 0 auto; padding: 0 1rem; overflow: hidden; }
+#hero { margin-bottom: 0; }
