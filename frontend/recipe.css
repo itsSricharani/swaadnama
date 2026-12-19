@@ -8,3 +8,6 @@
 #curtain path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: tick .6s var(--ease) .3s forwards; }
 @keyframes tick { to { stroke-dashoffset: 0; } }
 @keyframes lift { to { transform: translateY(-100%); } }
+
+#msg { margin: -1rem 0 1.5rem; opacity: .7; font-size: .9rem; }
+.ghost { margin-left: 1rem; padding: 1rem 1.6rem; border: 1px solid #f2e2bf55; border-radius: 999px; background: none; color: #f2e2bf; cursor: pointer; font: 600 .8rem Mukta; letter-spacing: .12em; text-transform: uppercase; }

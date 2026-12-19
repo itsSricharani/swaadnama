@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7ecd8">
+  <title>Library · Swaadnama</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <header class="bar">
+    <a href="app.html">← Studio</a>
+    <img class="mark" src="images/logo.png" alt="Swaadnama">
+    <span class="tag">Library</span>
+  </header>
+  <main>
+    <section class="lede">
+      <p class="over">Your library</p>
+      <h1><span>Every recipe,</span> <span>on the shelf.</span></h1>
+    </section>
+    <div class="kolam"></div>
+    <div id="shelves" aria-live="polite"></div>
+    <p id="empty" hidden>Nothing here yet. Make a recipe and it will appear on the shelf.</p>
+  </main>
+  <script src="lib.js"></script>
+  <script src="shelf.js"></script>
+</body>
+</html>

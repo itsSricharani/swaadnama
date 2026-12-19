@@ -51,5 +51,21 @@ if (!recipe) {
     $("hear").textContent = `Hear it in ${who || "their"}’s voice`;
     $("voice").hidden = false;
   }
-  setTimeout(() => $("curtain").remove(), 2600);
+  setTimeout(() => $("curtain")?.remove(), 2600);
+  const saved = sessionStorage.getItem("savedId");
+  if (saved) {
+    $("curtain").remove();
+    document.body.classList.remove("done");
+    $("msg").textContent = "From your library";
+    $("remove").hidden = false;
+  } else {
+    lib("save", { recipe, speaker: who }).then((r) => {
+      sessionStorage.setItem("savedId", r.id);
+      $("msg").textContent = "Saved to your library";
+      $("remove").hidden = false;
+    }).catch(() => { $("msg").textContent = "Could not save to the library."; });
+  }
+  $("remove").onclick = () => lib("delete", { id: sessionStorage.getItem("savedId") })
+    .then(() => { sessionStorage.removeItem("savedId"); location.href = "library.html"; })
+    .catch(() => { $("msg").textContent = "Could not remove it. Try again."; });
 }

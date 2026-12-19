@@ -44,6 +44,7 @@ $("go").onclick = async () => {
     if (!res.ok) throw new Error(data.error || data.message);
     recipe = data;
     sessionStorage.setItem("recipe", JSON.stringify(data));
+    sessionStorage.removeItem("savedId");
     sessionStorage.setItem("speaker", $("speaker").value.trim());
     $("status").textContent = "Recipe ready, opening it...";
     location.href = "recipe.html";

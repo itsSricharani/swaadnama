@@ -16,12 +16,13 @@
   <header class="bar">
     <a href="app.html">← New recipe</a>
     <img class="mark" src="images/logo.png" alt="Swaadnama">
-    <span class="tag">Recipe</span>
+    <a class="tag" href="library.html">Library</a>
   </header>
   <main>
     <section id="card">
       <p class="over" id="by">Your recipe</p>
       <h2 id="dish"></h2>
+      <p id="msg"></p>
       <label class="srv">Serves <b id="count"></b> <input id="servings" type="range" min="1" max="20"></label>
       <div id="voice" hidden><h3 id="hear"></h3><audio id="player" controls></audio></div>
       <div class="cols">
@@ -29,8 +30,10 @@
         <div><h3 class="lab">Method</h3><ol id="steps"></ol></div>
       </div>
       <a class="again" href="app.html">Cook another</a>
+      <button id="remove" class="ghost" hidden>Remove from library</button>
     </section>
   </main>
+  <script src="lib.js"></script>
   <script src="recipe.js"></script>
 </body>
 </html>
