@@ -17,16 +17,17 @@ function render() {
   const k = servings / recipe.servings;
   $("count").textContent = servings;
   $("ingredients").replaceChildren();
-  for (const i of recipe.ingredients) {
+  recipe.ingredients.forEach((i, n) => {
     const li = add($("ingredients"), "li", "");
-    const approx = i.vague ? "~" : "";
-    const b = add(li, "b", `${i.name}: ${approx}${round(i.best_guess * k)} ${i.unit}`);
-    if (i.vague) b.className = "est";
-    if (i.vague) {
-      add(li, "small", `"${i.original}" → range ${round(i.min * k)} to ${round(i.max * k)} ${i.unit}. ${i.reason}`);
-    }
+    li.style.setProperty("--i", n);
+    add(li, "span", i.name, "name");
+    const amt = add(li, "span", "", "amt");
+    if (i.vague) add(amt, "s", `“${i.original}”`);
+    add(amt, "strong", `${i.vague ? "~" : ""}${round(i.best_guess * k)} ${i.unit}`);
+    if (i.vague) add(amt, "em", `${round(i.min * k)}–${round(i.max * k)} ${i.unit}`);
+    if (i.vague) add(li, "small", i.reason);
     if (i.confidence === "low") add(li, "small", "Check this one by taste", "low");
-  }
+  });
 }
 
 $("go").onclick = async () => {
@@ -42,6 +43,11 @@ $("go").onclick = async () => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || data.message);
     recipe = data;
+    sessionStorage.setItem("recipe", JSON.stringify(data));
+    sessionStorage.setItem("speaker", $("speaker").value.trim());
+    $("status").textContent = "Recipe ready, opening it...";
+    location.href = "recipe.html";
+    return;
     $("dish").textContent = recipe.dish;
     $("servings").max = Math.max(20, recipe.servings);
     $("servings").value = recipe.servings;

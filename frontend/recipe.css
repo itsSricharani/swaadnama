@@ -1,0 +1,10 @@
+.done #card { margin-top: 0; min-height: calc(100svh - 4.4rem); animation-delay: 1.9s; }
+.done .reveal li { animation-delay: calc(var(--i, 0) * 70ms + 2s); }
+#voice { max-width: 28rem; margin-top: 2rem; background: #4a2f1a; }
+.again { display: inline-block; margin-top: 3rem; padding: 1rem 2rem; border-radius: 999px; background: var(--haldi); color: var(--ink); text-decoration: none; font: 600 .9rem Mukta; letter-spacing: .12em; text-transform: uppercase; }
+#curtain { position: fixed; inset: 0; z-index: 70; display: grid; place-content: center; justify-items: center; gap: 1.2rem; background: var(--haldi); color: var(--ink); animation: lift 1s cubic-bezier(.76, 0, .24, 1) 1.3s forwards; }
+#curtain p { margin: 0; font: 400 clamp(2rem, 7vw, 4.5rem)/1 var(--display); letter-spacing: -.03em; }
+#curtain svg { width: 4.5rem; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#curtain path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: tick .6s var(--ease) .3s forwards; }
+@keyframes tick { to { stroke-dashoffset: 0; } }
+@keyframes lift { to { transform: translateY(-100%); } }

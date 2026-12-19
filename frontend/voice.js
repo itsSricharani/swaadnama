@@ -76,6 +76,9 @@ orb.onclick = () => {
 
 async function save(blob) {
   audio = blob;
+  const reader = new FileReader();
+  reader.onload = () => { try { sessionStorage.setItem("voice", reader.result); } catch {} };
+  reader.readAsDataURL(blob);
   $("player").src = URL.createObjectURL(audio);
   $("voice").hidden = false;
   label();
