@@ -91,6 +91,49 @@ Resources:
             Path: /transcribe
             Method: POST
 
+  LibraryTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: owner
+          AttributeType: S
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: owner
+          KeyType: HASH
+        - AttributeName: id
+          KeyType: RANGE
+
+  LibraryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: library.handler
+      Environment:
+        Variables:
+          TABLE: !Ref LibraryTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref LibraryTable
+      Events:
+        Save:
+          Type: HttpApi
+          Properties:
+            Path: /library/save
+            Method: POST
+        List:
+          Type: HttpApi
+          Properties:
+            Path: /library/list
+            Method: POST
+        Delete:
+          Type: HttpApi
+          Properties:
+            Path: /library/delete
+            Method: POST
+
 Outputs:
   ApiUrl:
     Value: !Sub https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com
