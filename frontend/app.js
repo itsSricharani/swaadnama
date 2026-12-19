@@ -20,7 +20,8 @@ function render() {
   for (const i of recipe.ingredients) {
     const li = add($("ingredients"), "li", "");
     const approx = i.vague ? "~" : "";
-    add(li, "b", `${i.name}: ${approx}${round(i.best_guess * k)} ${i.unit}`);
+    const b = add(li, "b", `${i.name}: ${approx}${round(i.best_guess * k)} ${i.unit}`);
+    if (i.vague) b.className = "est";
     if (i.vague) {
       add(li, "small", `"${i.original}" → range ${round(i.min * k)} to ${round(i.max * k)} ${i.unit}. ${i.reason}`);
     }
@@ -47,6 +48,8 @@ $("go").onclick = async () => {
     $("steps").replaceChildren();
     recipe.steps.forEach((s) => add($("steps"), "li", s));
     render();
+    [...$("ingredients").children].forEach((li, n) => li.style.setProperty("--i", n));
+    $("ingredients").classList.add("reveal");
     $("card").hidden = false;
     $("status").textContent = "";
   } catch (e) {
@@ -56,4 +59,4 @@ $("go").onclick = async () => {
   }
 };
 
-$("servings").oninput = render;
+$("servings").oninput = () => { $("ingredients").classList.remove("reveal"); render(); };

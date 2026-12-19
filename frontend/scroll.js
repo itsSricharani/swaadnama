@@ -11,13 +11,14 @@ const letters = [...title.children];
 const start = [0.35, 0.1, 0.5, 0.4, 0.15, 0.55, 0.12, 0.45, 0.3];
 const spin = [-14, 10, -8, 16, -12, 9, -18, 12, -6];
 const clamp = (v) => Math.min(1, Math.max(0, v));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let target = scrollY, now = scrollY, past = false;
 
 
 addEventListener("scroll", () => (target = scrollY), { passive: true });
 
 function frame() {
-  now += (target - now) * 0.14;
+  now += (target - now) * (reduce ? 1 : 0.14);
   if (Math.abs(target - now) < 0.1) now = target;
   const H = innerHeight;
   const p = clamp(now / (H * 0.9));

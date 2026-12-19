@@ -16,7 +16,7 @@ const reveal = () => {
   intro.classList.add("zoom");
   setTimeout(() => intro.remove(), 1300);
 };
-setTimeout(reveal, 3600);
+setTimeout(reveal, matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 3600);
 intro.onclick = reveal;
 document.getElementById("foot-top").innerHTML = band;
 document.getElementById("foot-bot").innerHTML = band;

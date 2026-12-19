@@ -1,0 +1,28 @@
+:root {
+  --ink: #3a2412;
+  --paper: #fbf3e4;
+  --haldi: #f6e3a1;
+  --terracotta: #a0472a;
+  --leaf: #5c6b3a;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+body { font-size: 1.125rem; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); }
+#title { letter-spacing: -0.03em; line-height: 0.9; }
+#cook, .cue, .hint { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
+button, #cook, .cue { transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.4s; }
+:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+@media (hover: hover) {
+  button:not(#orb):hover, #cook:hover { transform: translateY(-2px); }
+  .card { transition: transform 0.4s var(--ease); }
+  .card:hover { transform: translateY(-6px) rotate(-0.6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  #hero .sun { display: none; }
+}
+
+.est { background: linear-gradient(var(--haldi), var(--haldi)) 0 88% / 100% 0.45em no-repeat; }
+.reveal li { animation: rise-in 0.7s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.reveal .est { background-size: 0% 0.45em; animation: mark 0.8s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 70ms + 500ms); }
+@keyframes rise-in { from { opacity: 0; transform: translateY(24px); } }
+@keyframes mark { to { background-size: 100% 0.45em; } }
