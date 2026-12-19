@@ -64,6 +64,18 @@ if (!recipe) {
       $("msg").textContent = "Saved to your library";
       $("remove").hidden = false;
     }).catch(() => { $("msg").textContent = "Could not save to the library."; });
+    $("share").onclick = () => {
+      const n = Number($("servings").value);
+      const k = n / recipe.servings;
+      const text = [
+        `${recipe.dish}${who ? ` (${who}’s recipe)` : ""} · serves ${n}`, "",
+        ...recipe.ingredients.map((i) => `• ${i.name}: ${i.vague ? "~" : ""}${round(i.best_guess * k)} ${i.unit}`), "",
+        ...recipe.steps.map((s, i) => `${i + 1}. ${s}`), "", "Made with Swaadnama",
+      ].join("\n");
+      if (navigator.share) navigator.share({ title: recipe.dish, text }).catch(() => {});
+      else open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    };
+    $("print").onclick = () => print();
   }
   $("remove").onclick = () => lib("delete", { id: sessionStorage.getItem("savedId") })
     .then(() => { sessionStorage.removeItem("savedId"); location.href = "library.html"; })

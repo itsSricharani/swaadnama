@@ -11,3 +11,10 @@
 
 #msg { margin: -1rem 0 1.5rem; opacity: .7; font-size: .9rem; }
 .ghost { margin-left: 1rem; padding: 1rem 1.6rem; border: 1px solid #f2e2bf55; border-radius: 999px; background: none; color: #f2e2bf; cursor: pointer; font: 600 .8rem Mukta; letter-spacing: .12em; text-transform: uppercase; }
+
+@media print {
+  body::before, .bar, #curtain, .again, .ghost, #voice, #servings, #msg { display: none !important; }
+  body, #card { background: #fff !important; color: #000 !important; }
+  #card { padding: 0; border-radius: 0; animation: none; }
+  #dish, #count, .amt strong, .lab, #steps li::before, #card .over { color: #000 !important; }
+}
