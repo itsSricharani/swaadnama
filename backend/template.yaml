@@ -31,6 +31,7 @@ Resources:
       LifecycleConfiguration:
         Rules:
           - Status: Enabled
+            Prefix : uploads/
             ExpirationInDays: 1
 
   UploadUrlFunction:
@@ -114,9 +115,12 @@ Resources:
       Environment:
         Variables:
           TABLE: !Ref LibraryTable
+          BUCKET: !Ref AudioBucket
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref LibraryTable
+        - S3CrudPolicy:
+            BucketName: !Ref AudioBucket
       Events:
         Save:
           Type: HttpApi
