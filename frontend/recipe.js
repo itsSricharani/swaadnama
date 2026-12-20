@@ -59,7 +59,7 @@ if (!recipe) {
     $("msg").textContent = "From your library";
     $("remove").hidden = false;
   } else {
-    lib("save", { recipe, speaker: who }).then((r) => {
+    lib("save", { recipe, speaker: who, audioKey: sessionStorage.getItem("voiceKey") || ""  }).then((r) => {
       sessionStorage.setItem("savedId", r.id);
       $("msg").textContent = "Saved to your library";
       $("remove").hidden = false;

@@ -18,7 +18,7 @@ function book(item) {
     sessionStorage.setItem("recipe", JSON.stringify(item.recipe));
     sessionStorage.setItem("speaker", item.speaker || "");
     sessionStorage.setItem("savedId", item.id);
-    sessionStorage.removeItem("voice");
+    if (item.audio) sessionStorage.setItem("voice", item.audio); else sessionStorage.removeItem("voice");
     location.href = "recipe.html";
   };
   return b;

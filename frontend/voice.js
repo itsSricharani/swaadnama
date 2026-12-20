@@ -1,3 +1,6 @@
+sessionStorage.removeItem("voice");
+sessionStorage.removeItem("voiceKey");
+
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
 const orb = $("orb");
 let rec, recorder, stream, audio, listening = false;
@@ -88,6 +91,7 @@ async function save(blob) {
     const { url, key } = await res.json();
     const put = await fetch(url, { method: "PUT", body: audio });
     if (!put.ok) throw new Error();
+    sessionStorage.setItem("voiceKey", key);
     $("saved").textContent = "Saved to Amazon S3 (auto-deleted after 1 day)";
     await transcribe(key);
   } catch {
